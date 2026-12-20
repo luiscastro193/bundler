@@ -8,4 +8,4 @@ if (process.argv.length < 3) {
 }
 
 let code = await readFile(process.argv[2], 'utf8');
-writeFile("build.js", (await minify(code, {toplevel: true})).code);
+writeFile("build.js", (await minify(code, {toplevel: true, format: {comments: 'some'}})).code);

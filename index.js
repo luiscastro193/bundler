@@ -9,4 +9,4 @@ if (process.argv.length < 3) {
 }
 
 let code = (await (await rollup({input: process.argv[2]})).generate({})).output[0].code;
-writeFile("build.js", (await minify(code, {module: true})).code);
+writeFile("build.js", (await minify(code, {module: true, format: {comments: 'some'}})).code);
